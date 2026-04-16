@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Acaraje da Cira – O melhor da Bahia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#fdf2e9;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+header{
+  background:#e26d0e;
+  color:white;
+  padding:1rem;
+  text-align:center;
+}
+
+header img{max-height:55px;margin-bottom:.5rem;}
+
+main{
+  flex:1;
+  max-width:900px;
+  margin:1rem auto;
+  padding:1rem;
+  background:white;
+  border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+h2{color:#e26d0e;}
+
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+}
+
+.item{
+  background:#fff3e0;
+  padding:.75rem;
+  border-radius:8px;
+  border:1px solid #ffd8b0;
+  transition:.2s;
+}
+
+.item:hover{
+  transform:scale(1.02);
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.item label{display:block;margin-bottom:.25rem;}
+
+.qty{
+  width:100%;
+  margin:.4rem 0;
+}
+
+.total-box{
+  margin-top:1rem;
+  padding:1rem;
+  background:#fff8f0;
+  border:2px dashed #e26d0e;
+  border-radius:8px;
+  font-size:1.2rem;
+  text-align:center;
+}
+
+form input{
+  width:100%;
+  padding:.5rem;
+  margin-bottom:.5rem;
+}
+
+button{
+  width:100%;
+  padding:.75rem;
+  background:#e26d0e;
+  color:white;
+  border:none;
+  border-radius:4px;
+}
+
+footer{
+  text-align:center;
+  padding:.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo Acarajé da Cira">
+  <h1>Acarajé da Cira</h1>
+  <p>O melhor da Bahia</p>
+</header>
+
+<main>
+
+<h2>Cardápio</h2>
+
+<div class="menu">
+
+<!-- Acarajé M -->
+<div class="item" data-base-price="10">
+<h3>Acarajé M</h3>
+<label>Quantidade:
+<select class="qty">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</label>
+<label><input type="checkbox"> Salada</label>
+<label><input type="checkbox"> Camarão</label>
+<label><input type="checkbox"> Catado de Siri/Caranguejo</label>
+<label><input type="checkbox"> Pimenta</label>
+<label><input type="checkbox"> Caruru</label>
+<label><input type="checkbox"> Vatapá</label>
+</div>
+
+<!-- Acarajé G -->
+<div class="item" data-base-price="12">
+<h3>Acarajé G</h3>
+<label>Quantidade:
+<select class="qty">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</label>
+<label><input type="checkbox"> Salada</label>
+<label><input type="checkbox"> Camarão</label>
+<label><input type="checkbox"> Catado de Siri/Caranguejo</label>
+<label><input type="checkbox"> Pimenta</label>
+<label><input type="checkbox"> Caruru</label>
+<label><input type="checkbox"> Vatapá</label>
+</div>
+
+<!-- Acarajé GG -->
+<div class="item" data-base-price="16">
+<h3>Acarajé GG</h3>
+<label>Quantidade:
+<select class="qty">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</label>
+<label><input type="checkbox"> Salada</label>
+<label><input type="checkbox"> Camarão</label>
+<label><input type="checkbox"> Catado de Siri/Caranguejo</label>
+<label><input type="checkbox"> Pimenta</label>
+<label><input type="checkbox"> Caruru</label>
+<label><input type="checkbox"> Vatapá</label>
+</div>
+
+<!-- Abará -->
+<div class="item" data-base-price="12">
+<h3>Abará</h3>
+<label>Quantidade:
+<select class="qty">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</label>
+<label><input type="checkbox"> Salada</label>
+<label><input type="checkbox"> Camarão</label>
+<label><input type="checkbox"> Catado de Siri/Caranguejo</label>
+<label><input type="checkbox"> Pimenta</label>
+<label><input type="checkbox"> Caruru</label>
+<label><input type="checkbox"> Vatapá</label>
+</div>
+
+<!-- Refrigerante -->
+<div class="item" data-base-price="6">
+<h3>Refrigerante 1L</h3>
+<label>Quantidade:
+<select class="qty">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+</select>
+</label>
+<label><input type="checkbox"> Pepsi</label>
+<label><input type="checkbox"> Antarctica</label>
+</div>
+
+</div>
+
+<div class="total-box">
+Total: <strong id="total">R$ 0,00</strong>
+</div>
+
+<form id="orderForm">
+<h2>Dados</h2>
+<input type="text" id="nome" placeholder="Nome" required>
+<input type="tel" id="telefone" placeholder="Telefone" required>
+<input type="text" id="endereco" placeholder="Endereço" required>
+<button type="submit">Enviar Pedido</button>
+</form>
+
+</main>
+
+<footer>
+<p>WhatsApp: 75 98824-0361</p>
+</footer>
+
+<script>
+
+const getOptions = (item) => {
+  const opts = [];
+  item.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+    if(cb.checked) opts.push(cb.parentElement.textContent.trim());
+  });
+  return opts;
+};
+
+const calcPrice = (item) => {
+  let price = parseFloat(item.dataset.basePrice);
+  const nomeItem = item.querySelector('h3').textContent;
+
+  if(nomeItem.includes('Acarajé') || nomeItem.includes('Abará')){
+    const opts = getOptions(item);
+    if(!opts.includes('Camarão') && !opts.includes('Catado de Siri/Caranguejo')){
+      price -= 1;
+    }
+  }
+
+  return price;
+};
+
+const updateTotal = () => {
+  let total = 0;
+
+  document.querySelectorAll('.item').forEach(item=>{
+    const qty = parseInt(item.querySelector('.qty').value);
+    if(qty > 0){
+      total += calcPrice(item) * qty;
+    }
+  });
+
+  total += 5;
+
+  document.getElementById('total').textContent = `R$ ${total.toFixed(2)}`;
+};
+
+document.querySelectorAll('input,select').forEach(el=>{
+  el.addEventListener('change', updateTotal);
+});
+
+document.getElementById('orderForm').addEventListener('submit', e=>{
+  e.preventDefault();
+
+  const agora = new Date();
+  const data = agora.toLocaleDateString('pt-BR');
+  const hora = agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+
+  let total = 0;
+
+  let msg = `*🧾 PEDIDO - ACARAJÉ DA CIRA*\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `📅 Data: ${data}\n`;
+  msg += `⏰ Hora: ${hora}\n`;
+  msg += `📌 Status: Pedido recebido às ${hora}\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+  msg += `👤 Cliente: ${document.getElementById('nome').value}\n`;
+  msg += `📞 Telefone: ${document.getElementById('telefone').value}\n`;
+  msg += `📍 Endereço: ${document.getElementById('endereco').value}\n\n`;
+
+  msg += `🍽️ ITENS DO PEDIDO:\n\n`;
+
+  document.querySelectorAll('.item').forEach(item=>{
+    const qty = parseInt(item.querySelector('.qty').value);
+
+    if(qty > 0){
+      const nomeItem = item.querySelector('h3').textContent;
+      const opts = getOptions(item);
+      const price = calcPrice(item);
+      const subtotal = price * qty;
+
+      total += subtotal;
+
+      msg += `🔸 ${nomeItem}\n`;
+      msg += `   Qtd: ${qty}\n`;
+      msg += `   Opções: ${opts.length ? opts.join(', ') : 'Sem adicionais'}\n`;
+      msg += `   Subtotal: R$ ${subtotal.toFixed(2)}\n\n`;
+    }
+  });
+
+  total += 5;
+
+  msg += `🚚 Taxa de entrega: R$ 5,00\n`;
+  msg += `💰 TOTAL: R$ ${total.toFixed(2)}\n\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━\n📲 Aguardando confirmação.`;
+
+  window.location.href = `https://wa.me/75988240361?text=${encodeURIComponent(msg)}`;
+});
+
+updateTotal();
+
+</script>
+
+</body>
+</html>
