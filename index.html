@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,33 +9,24 @@
 <style>
 body{
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#fdf2e9;
-  display:flex;
-  flex-direction:column;
-  min-height:100vh;
+  font-family:'Trebuchet MS', Arial, sans-serif;
+  background:linear-gradient(135deg,#fff3e0,#ffe0b2);
 }
 
 header{
-  background:#e26d0e;
+  background:linear-gradient(135deg,#d84315,#ff9800);
   color:white;
-  padding:1rem;
   text-align:center;
+  padding:1rem;
 }
 
-header img{max-height:55px;margin-bottom:.5rem;}
-
 main{
-  flex:1;
   max-width:900px;
   margin:1rem auto;
   padding:1rem;
   background:white;
-  border-radius:8px;
-  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  border-radius:12px;
 }
-
-h2{color:#e26d0e;}
 
 .menu{
   display:grid;
@@ -43,53 +35,62 @@ h2{color:#e26d0e;}
 }
 
 .item{
-  background:#fff3e0;
-  padding:.75rem;
-  border-radius:8px;
+  background:#fff8f0;
+  padding:.8rem;
+  border-radius:10px;
   border:1px solid #ffd8b0;
-  transition:.2s;
 }
 
-.item:hover{
-  transform:scale(1.02);
-  box-shadow:0 4px 12px rgba(0,0,0,.15);
+.selected-items{
+  margin-top:8px;
 }
 
-.item label{display:block;margin-bottom:.25rem;}
+/* BOTÃO FLUTUANTE */
+#floatingCart{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#d84315;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  cursor:pointer;
+}
 
-.qty{
+/* MODAL */
+#cartModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+}
+
+.cart-content{
+  background:white;
+  margin:10% auto;
+  padding:1rem;
+  max-width:400px;
+  border-radius:12px;
+}
+
+button{
   width:100%;
-  margin:.4rem 0;
+  padding:.7rem;
+  margin-top:.5rem;
+  background:#d84315;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
 }
 
 .total-box{
   margin-top:1rem;
   padding:1rem;
-  background:#fff8f0;
-  border:2px dashed #e26d0e;
-  border-radius:8px;
-  font-size:1.2rem;
+  background:#fff3e0;
+  border:2px dashed #d84315;
   text-align:center;
-}
-
-form input{
-  width:100%;
-  padding:.5rem;
-  margin-bottom:.5rem;
-}
-
-button{
-  width:100%;
-  padding:.75rem;
-  background:#e26d0e;
-  color:white;
-  border:none;
-  border-radius:4px;
-}
-
-footer{
-  text-align:center;
-  padding:.5rem;
 }
 </style>
 </head>
@@ -97,9 +98,8 @@ footer{
 <body>
 
 <header>
-  <img src="logo.png" alt="Logo Acarajé da Cira">
-  <h1>Acarajé da Cira</h1>
-  <p>O melhor da Bahia</p>
+<h1>Acarajé da Cira</h1>
+<p>🌴 Sabor da Bahia</p>
 </header>
 
 <main>
@@ -111,71 +111,54 @@ footer{
 <!-- Acarajé M -->
 <div class="item" data-base-price="10">
 <h3>Acarajé M</h3>
-<label>Quantidade:
-<select class="qty">
-<option value="0">0</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-</select>
-</label>
+<button type="button" class="add-btn">➕ Adicionar</button>
+<div class="selected-items"></div>
+<div class="options" style="display:none;">
 <label><input type="checkbox"> Salada</label>
 <label><input type="checkbox"> Camarão</label>
 <label><input type="checkbox"> Catado de Siri/Caranguejo</label>
 <label><input type="checkbox"> Pimenta</label>
 <label><input type="checkbox"> Caruru</label>
 <label><input type="checkbox"> Vatapá</label>
+</div>
 </div>
 
 <!-- Acarajé G -->
 <div class="item" data-base-price="12">
 <h3>Acarajé G</h3>
-<label>Quantidade:
-<select class="qty">
-<option value="0">0</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-</select>
-</label>
+<button type="button" class="add-btn">➕ Adicionar</button>
+<div class="selected-items"></div>
+<div class="options" style="display:none;">
 <label><input type="checkbox"> Salada</label>
 <label><input type="checkbox"> Camarão</label>
 <label><input type="checkbox"> Catado de Siri/Caranguejo</label>
 <label><input type="checkbox"> Pimenta</label>
 <label><input type="checkbox"> Caruru</label>
 <label><input type="checkbox"> Vatapá</label>
+</div>
 </div>
 
 <!-- Acarajé GG -->
 <div class="item" data-base-price="16">
 <h3>Acarajé GG</h3>
-<label>Quantidade:
-<select class="qty">
-<option value="0">0</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-</select>
-</label>
+<button type="button" class="add-btn">➕ Adicionar</button>
+<div class="selected-items"></div>
+<div class="options" style="display:none;">
 <label><input type="checkbox"> Salada</label>
 <label><input type="checkbox"> Camarão</label>
 <label><input type="checkbox"> Catado de Siri/Caranguejo</label>
 <label><input type="checkbox"> Pimenta</label>
 <label><input type="checkbox"> Caruru</label>
 <label><input type="checkbox"> Vatapá</label>
+</div>
 </div>
 
 <!-- Abará -->
 <div class="item" data-base-price="12">
 <h3>Abará</h3>
-<label>Quantidade:
-<select class="qty">
-<option value="0">0</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-</select>
-</label>
+<button type="button" class="add-btn">➕ Adicionar</button>
+<div class="selected-items"></div>
+<div class="options" style="display:none;">
 <label><input type="checkbox"> Salada</label>
 <label><input type="checkbox"> Camarão</label>
 <label><input type="checkbox"> Catado de Siri/Caranguejo</label>
@@ -183,20 +166,17 @@ footer{
 <label><input type="checkbox"> Caruru</label>
 <label><input type="checkbox"> Vatapá</label>
 </div>
+</div>
 
 <!-- Refrigerante -->
 <div class="item" data-base-price="6">
 <h3>Refrigerante 1L</h3>
-<label>Quantidade:
-<select class="qty">
-<option value="0">0</option>
-<option value="1">1</option>
-<option value="2">2</option>
-<option value="3">3</option>
-</select>
-</label>
+<button type="button" class="add-btn">➕ Adicionar</button>
+<div class="selected-items"></div>
+<div class="options" style="display:none;">
 <label><input type="checkbox"> Pepsi</label>
 <label><input type="checkbox"> Antarctica</label>
+</div>
 </div>
 
 </div>
@@ -206,114 +186,155 @@ Total: <strong id="total">R$ 0,00</strong>
 </div>
 
 <form id="orderForm">
-<h2>Dados</h2>
 <input type="text" id="nome" placeholder="Nome" required>
 <input type="tel" id="telefone" placeholder="Telefone" required>
 <input type="text" id="endereco" placeholder="Endereço" required>
-<button type="submit">Enviar Pedido</button>
 </form>
 
 </main>
 
-<footer>
-<p>WhatsApp: 75 98824-0361</p>
-</footer>
+<!-- BOTÃO FLUTUANTE -->
+<div id="floatingCart" onclick="toggleCart()">
+🛒 Ver Pedido (<span id="cartCount">0</span>)
+</div>
+
+<!-- MODAL -->
+<div id="cartModal">
+  <div class="cart-content">
+    <h3>🧾 Seu Pedido (<span id="cartCount">0</span>)</h3>
+    <div id="cartItems"></div>
+    <h4 id="cartTotal">Total: R$ 0,00</h4>
+    <button onclick="finalizarPedido()">📲 Finalizar Pedido</button>
+    <button onclick="toggleCart()">Fechar</button>
+  </div>
+</div>
 
 <script>
 
-const getOptions = (item) => {
-  const opts = [];
-  item.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
-    if(cb.checked) opts.push(cb.parentElement.textContent.trim());
-  });
-  return opts;
-};
+function toggleCart(){
+  const modal = document.getElementById('cartModal');
+  modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+}
 
-const calcPrice = (item) => {
-  let price = parseFloat(item.dataset.basePrice);
-  const nomeItem = item.querySelector('h3').textContent;
+/* ADICIONAR ITEM */
+document.querySelectorAll('.add-btn').forEach(btn=>{
+  btn.onclick = () => {
+    const item = btn.closest('.item');
+    const container = item.querySelector('.selected-items');
 
-  if(nomeItem.includes('Acarajé') || nomeItem.includes('Abará')){
-    const opts = getOptions(item);
-    if(!opts.includes('Camarão') && !opts.includes('Catado de Siri/Caranguejo')){
-      price -= 1;
-    }
-  }
+    const clone = document.createElement('div');
 
-  return price;
-};
+    clone.innerHTML = `
+      <div style="border:1px solid #ccc;margin-top:6px;padding:6px;border-radius:6px;">
+        ${[...item.querySelectorAll('.options input')]
+          .map(cb=>`<label><input type="checkbox"> ${cb.parentElement.textContent}</label>`).join('')}
+        <button type="button" class="remove">❌ Remover</button>
+      </div>
+    `;
 
-const updateTotal = () => {
+    container.appendChild(clone);
+
+    clone.querySelector('.remove').onclick = ()=>{
+      clone.remove();
+      updateTotal();
+    };
+
+    clone.querySelectorAll('input').forEach(el=>{
+      el.onchange = updateTotal;
+    });
+
+    updateTotal();
+  };
+});
+
+/* ATUALIZAR TOTAL + CARRINHO */
+function updateTotal(){
   let total = 0;
+  let count = 0;
+  const cart = document.getElementById('cartItems');
+  cart.innerHTML = '';
 
-  document.querySelectorAll('.item').forEach(item=>{
-    const qty = parseInt(item.querySelector('.qty').value);
-    if(qty > 0){
-      total += calcPrice(item) * qty;
+  document.querySelectorAll('.selected-items > div').forEach(p=>{
+    const item = p.closest('.item');
+    let price = parseFloat(item.dataset.basePrice);
+    const nomeItem = item.querySelector('h3').textContent;
+
+    const opts = [];
+    p.querySelectorAll('input:checked').forEach(cb=>{
+      opts.push(cb.parentElement.textContent.trim());
+    });
+
+    if(nomeItem.includes('Acarajé') || nomeItem.includes('Abará')){
+      if(!opts.includes('Camarão') && !opts.includes('Catado de Siri/Caranguejo')){
+        price -= 1;
+      }
     }
+
+    total += price;
+    count++;
+
+    const div = document.createElement('div');
+    div.innerHTML = `
+      <strong>${nomeItem}</strong><br>
+      <small>${opts.length ? opts.join(', ') : 'Sem adicionais'}</small><br>
+      💰 R$ ${price.toFixed(2)}
+      <hr>
+    `;
+    cart.appendChild(div);
   });
 
   total += 5;
 
   document.getElementById('total').textContent = `R$ ${total.toFixed(2)}`;
-};
+  document.getElementById('cartTotal').textContent = `Total: R$ ${total.toFixed(2)}`;
+  document.getElementById('cartCount').textContent = count;
+}
 
-document.querySelectorAll('input,select').forEach(el=>{
-  el.addEventListener('change', updateTotal);
-});
+/* FINALIZAR PEDIDO */
+function finalizarPedido(){
 
-document.getElementById('orderForm').addEventListener('submit', e=>{
-  e.preventDefault();
-
-  const agora = new Date();
-  const data = agora.toLocaleDateString('pt-BR');
-  const hora = agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const nome = document.getElementById('nome').value;
+  const telefone = document.getElementById('telefone').value;
+  const endereco = document.getElementById('endereco').value;
 
   let total = 0;
+  let msg = `*🧾 PEDIDO - ACARAJÉ DA CIRA*\n\n`;
 
-  let msg = `*🧾 PEDIDO - ACARAJÉ DA CIRA*\n`;
-  msg += `━━━━━━━━━━━━━━━━━━━━\n`;
-  msg += `📅 Data: ${data}\n`;
-  msg += `⏰ Hora: ${hora}\n`;
-  msg += `📌 Status: Pedido recebido às ${hora}\n`;
-  msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+  msg += `👤 ${nome}\n📞 ${telefone}\n📍 ${endereco}\n\n`;
 
-  msg += `👤 Cliente: ${document.getElementById('nome').value}\n`;
-  msg += `📞 Telefone: ${document.getElementById('telefone').value}\n`;
-  msg += `📍 Endereço: ${document.getElementById('endereco').value}\n\n`;
+  document.querySelectorAll('.selected-items > div').forEach(p=>{
+    const item = p.closest('.item');
+    let price = parseFloat(item.dataset.basePrice);
+    const nomeItem = item.querySelector('h3').textContent;
 
-  msg += `🍽️ ITENS DO PEDIDO:\n\n`;
+    const opts = [];
+    p.querySelectorAll('input:checked').forEach(cb=>{
+      opts.push(cb.parentElement.textContent.trim());
+    });
 
-  document.querySelectorAll('.item').forEach(item=>{
-    const qty = parseInt(item.querySelector('.qty').value);
-
-    if(qty > 0){
-      const nomeItem = item.querySelector('h3').textContent;
-      const opts = getOptions(item);
-      const price = calcPrice(item);
-      const subtotal = price * qty;
-
-      total += subtotal;
-
-      msg += `🔸 ${nomeItem}\n`;
-      msg += `   Qtd: ${qty}\n`;
-      msg += `   Opções: ${opts.length ? opts.join(', ') : 'Sem adicionais'}\n`;
-      msg += `   Subtotal: R$ ${subtotal.toFixed(2)}\n\n`;
+    if(nomeItem.includes('Acarajé') || nomeItem.includes('Abará')){
+      if(!opts.includes('Camarão') && !opts.includes('Catado de Siri/Caranguejo')){
+        price -= 1;
+      }
     }
+
+    total += price;
+
+    msg += `🔸 ${nomeItem}\n`;
+    msg += `   ${opts.join(', ') || 'Sem adicionais'}\n`;
+    msg += `   R$ ${price.toFixed(2)}\n\n`;
   });
 
   total += 5;
 
-  msg += `🚚 Taxa de entrega: R$ 5,00\n`;
-  msg += `💰 TOTAL: R$ ${total.toFixed(2)}\n\n`;
-  msg += `━━━━━━━━━━━━━━━━━━━━\n📲 Aguardando confirmação.`;
+  msg += `🚚 Entrega: R$ 5,00\n`;
+  msg += `💰 TOTAL: R$ ${total.toFixed(2)}`;
 
   window.location.href = `https://wa.me/75988240361?text=${encodeURIComponent(msg)}`;
-});
-
-updateTotal();
+}
 
 </script>
 
 </body>
 </html>
+```
